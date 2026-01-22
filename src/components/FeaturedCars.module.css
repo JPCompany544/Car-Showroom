@@ -1,0 +1,246 @@
+.section {
+    padding: 80px 20px;
+    background-color: #fff;
+    /* Clean white background */
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    text-align: center;
+    overflow: hidden;
+}
+
+.headline {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+    letter-spacing: -1px;
+}
+
+.subtext {
+    font-size: 1.1rem;
+    color: #6c757d;
+    margin-bottom: 50px;
+    font-weight: 300;
+}
+
+/* Carousel Container */
+.carouselContainer {
+    position: relative;
+    max-width: 1400px;
+    margin: 0 auto;
+    overflow: hidden;
+    padding: 20px 0;
+}
+
+.sliderTrack {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    gap: 24px;
+    padding: 0 10px;
+    /* Slight padding for shadows */
+}
+
+/* Single Card */
+.card {
+    flex: 0 0 calc(25% - 18px);
+    /* 4 cards per view minus gap */
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+.imageContainer {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+}
+
+.image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.card:hover .image {
+    transform: scale(1.08);
+    /* Cinematic zoom */
+}
+
+.badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: linear-gradient(135deg, #000 0%, #333 100%);
+    color: white;
+    padding: 4px 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    z-index: 2;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Card Content */
+.content {
+    padding: 20px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.carName {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0 0 6px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.price {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #25D366;
+    /* WhatsApp Green hint or keep specific highlight color */
+    margin-bottom: 12px;
+}
+
+.specs {
+    display: flex;
+    gap: 12px;
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.specItem {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.ctaButton {
+    margin-top: auto;
+    background-color: #f8f9fa;
+    color: #1a1a1a;
+    border: 1px solid #e9ecef;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.card:hover .ctaButton {
+    background-color: #25D366;
+    color: white;
+    border-color: #25D366;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 40px;
+}
+
+.controlBtn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: white;
+    border: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #333;
+}
+
+.controlBtn:hover {
+    background: #1a1a1a;
+    color: white;
+    border-color: #1a1a1a;
+}
+
+.controlBtn:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .card {
+        flex: 0 0 calc(50% - 12px);
+        /* 2 cards */
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .section {
+        padding: 60px 0;
+    }
+
+    .headline {
+        font-size: 2rem;
+        padding: 0 20px;
+    }
+
+    .subtext {
+        padding: 0 20px;
+        margin-bottom: 30px;
+    }
+
+    .sliderTrack {
+        /* On mobile, use native scrolling for better feel */
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 10px 20px 30px 20px;
+        gap: 16px;
+        transform: none !important;
+        /* Disable JS transform for mobile scroll */
+    }
+
+    .sliderTrack::-webkit-scrollbar {
+        display: none;
+    }
+
+    .card {
+        flex: 0 0 85vw;
+        /* 1 card taking most width */
+        scroll-snap-align: center;
+        min-width: 280px;
+    }
+
+    .controls {
+        display: none;
+        /* Hide arrows on mobile, swipe is better */
+    }
+}
